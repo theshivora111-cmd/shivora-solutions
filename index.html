@@ -41,7 +41,7 @@
         <a class="navbar-brand" href="#home">
 
             <img
-                src="logo.png"
+                src="images/logo.png"
                 alt="Shivora Solutions Logo"
                 class="logo">
 
@@ -946,6 +946,70 @@
 
 
 
+<!-- ================= CLIENT INQUIRY FORM ================= -->
+<section class="inquiry-section" id="inquiry">
+    <div class="container">
+        <div class="inquiry-header">
+            <span>START A CONVERSATION</span>
+            <h2>Tell Us About Your Project</h2>
+            <p>
+                Looking for outbound calling, lead generation, appointment setting
+                or business support? Send us your requirements and we'll get back to you.
+            </p>
+        </div>
+
+        <form class="inquiry-form" onsubmit="sendInquiry(event)">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="Name" placeholder="John Smith" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="Company" placeholder="Your Company">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Business Email *</label>
+                    <input type="email" id="email" name="Email" placeholder="john@company.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone / WhatsApp</label>
+                    <input type="tel" id="phone" name="Phone" placeholder="+1 555 123 4567">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="service">Service Required *</label>
+                <select id="service" name="Service" required>
+                    <option value="">Select a service</option>
+                    <option value="USA Outbound Calling">USA Outbound Calling</option>
+                    <option value="Lead Generation">Lead Generation</option>
+                    <option value="Appointment Setting">Appointment Setting</option>
+                    <option value="Customer Support">Customer Support</option>
+                    <option value="Sales Development">Sales Development</option>
+                    <option value="Virtual Assistance">Virtual Assistance</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Tell Us About Your Requirements *</label>
+                <textarea id="message" name="Message" rows="5"
+                    placeholder="Tell us about your campaign, target market, expected volume, etc."
+                    required></textarea>
+            </div>
+
+           <button type="button" class="inquiry-button" onclick="sendInquiry(event)">
+    Send Inquiry →
+</button>
+        </form>
+    </div>
+</section>
 <!-- ================= FOOTER ================= -->
 
 <footer>
@@ -970,7 +1034,43 @@
 
 
 <script src="script.js"></script>
+<script>
+function sendInquiry(event) {
+    event.preventDefault();
 
+    const form = event.target;
+
+    const name = form.querySelector('[name="Name"]')?.value || "";
+    const company = form.querySelector('[name="Company"]')?.value || "";
+    const email = form.querySelector('[name="Email"]')?.value || "";
+    const phone = form.querySelector('[name="Phone"]')?.value || "";
+    const service = form.querySelector('[name="Service"]')?.value || "";
+    const message = form.querySelector('[name="Message"]')?.value || "";
+
+    const subject = encodeURIComponent(
+        "New Business Inquiry - Shivora Solutions"
+    );
+
+    const body = encodeURIComponent(
+        "NEW BUSINESS INQUIRY\n\n" +
+        "Name: " + name + "\n" +
+        "Company: " + company + "\n" +
+        "Business Email: " + email + "\n" +
+        "Phone / WhatsApp: " + phone + "\n" +
+        "Service Required: " + service + "\n\n" +
+        "Requirements:\n" +
+        message
+    );
+
+    const gmailURL =
+        "https://mail.google.com/mail/?view=cm&fs=1" +
+        "&to=the.shivora111@gmail.com" +
+        "&su=" + subject +
+        "&body=" + body;
+
+    window.location.href = gmailURL;
+}
+</script>
 </body>
 
 </html>
